@@ -9,12 +9,12 @@ use Illuminate\Http\Response;
 
 class CustomerController extends Controller
 {
-    public function index(): JsonResponse
+    public function index(Request $request)
     {
-        return response()->json(Customer::query()->get());
+        return Customer::all();
     }
 
-    public function store(Request $request): JsonResponse
+    public function store(Request $request)
     {
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
@@ -22,29 +22,43 @@ class CustomerController extends Controller
 
         $customer = Customer::query()->create($validated);
 
-        return response()->json($customer, Response::HTTP_CREATED);
+        return $customer;
     }
 
-    public function show(Customer $customer): JsonResponse
+    public function show(Request $request, int $id)
     {
-        return response()->json($customer);
+        $customer = Customer::find($id);
+
+        return $customer ?? response()->json(['message' => 'Customer not found'], Response::HTTP_NOT_FOUND);
     }
 
-    public function update(Request $request, Customer $customer): JsonResponse
+    public function update(Request $request, int $id)
     {
+        $customer = Customer::find($id);
+
+        if (!$customer) {
+            return response()->json(['message' => 'Customer not found'], Response::HTTP_NOT_FOUND);
+        }
+
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
         ]);
 
         $customer->update($validated);
 
-        return response()->json($customer->refresh());
+        return $customer;
     }
 
-    public function destroy(Customer $customer): Response
+    public function destroy(int $id)
     {
+        $customer = Customer::find($id);
+
+        if (!$customer) {
+            return response()->json(['message' => 'Customer not found'], Response::HTTP_NOT_FOUND);
+        }
+
         $customer->delete();
 
-        return response()->noContent();
+        return response()->json(['message' => 'Customer deleted successfully'], Response::HTTP_OK);
     }
 }
