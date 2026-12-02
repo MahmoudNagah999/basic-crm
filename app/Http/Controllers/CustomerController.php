@@ -58,6 +58,6 @@ class CustomerController extends Controller
 
         $customer->delete();
 
-        return response()->json(['message' => 'Customer deleted successfully'], Response::HTTP_OK);
+        return response()->json(['message' => 'Customer deleted successfully'], Response::HTTP_NO_CONTENT);
     }
 }
