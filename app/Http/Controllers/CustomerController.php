@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Models\Customer;
-use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 
@@ -36,7 +35,7 @@ class CustomerController extends Controller
     {
         $customer = Customer::find($id);
 
-        if (!$customer) {
+        if (! $customer) {
             return response()->json(['message' => 'Customer not found'], Response::HTTP_NOT_FOUND);
         }
 
@@ -53,7 +52,7 @@ class CustomerController extends Controller
     {
         $customer = Customer::find($id);
 
-        if (!$customer) {
+        if (! $customer) {
             return response()->json(['message' => 'Customer not found'], Response::HTTP_NOT_FOUND);
         }
 
