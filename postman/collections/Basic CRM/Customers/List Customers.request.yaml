@@ -1,5 +1,5 @@
 $kind: http-request
 name: List Customers
 method: GET
-url: '{{base_url}}/customers'
+url: "{{base_url}}/customers"
 order: 1000

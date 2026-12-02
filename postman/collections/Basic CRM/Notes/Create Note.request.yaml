@@ -1,13 +1,11 @@
 $kind: http-request
 name: Create Note
 method: POST
-url: '{{base_url}}/notes'
+url: "{{base_url}}/notes"
 order: 2000
 headers:
-  - key: Content-Type
-    value: application/json
-  - key: Accept
-    value: application/json
+  Content-Type: application/json
+  Accept: application/json
 body:
   type: json
   content: |-

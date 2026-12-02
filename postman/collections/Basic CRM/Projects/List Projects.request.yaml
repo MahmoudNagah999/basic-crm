@@ -1,8 +1,7 @@
 $kind: http-request
 name: List Projects
 method: GET
-url: '{{base_url}}/projects'
+url: "{{base_url}}/projects"
 order: 1000
 headers:
-  - key: Accept
-    value: application/json
+  Accept: application/json

@@ -3,8 +3,6 @@ method: DELETE
 url: "{{base_url}}/customers/:id"
 order: 5000
 pathVariables:
-  - key: id
-    value: "2"
-    description: ""
+  id: "2"
 headers:
   Accept: application/json
